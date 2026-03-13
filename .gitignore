@@ -1,0 +1,27 @@
+.env
+
+# Secrets & config with tokens
+openclaw-data/openclaw.json
+openclaw-data/credentials/
+openclaw-data/devices/
+openclaw-data/identity/
+openclaw-data/exec-approvals.json
+
+# Local tool settings
+.claude/
+
+# Session/runtime data
+openclaw-data/agents/
+openclaw-data/logs/
+openclaw-data/workspace/memory/
+openclaw-data/workspace/MEMORY.md
+openclaw-data/workspace/
+
+# Cluster workspace runtime data
+openclaw-data/workspace-ops/memory/
+openclaw-data/workspace-marketing/memory/
+openclaw-data/workspace-creative/memory/
+openclaw-data/workspace-admin/memory/
+
+# SQLite databases
+openclaw-data/memory/

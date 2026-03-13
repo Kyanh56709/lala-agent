@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.8",
+    "lastTouchedAt": "2026-03-13T00:00:00.000Z"
+  },
+  "agents": {
+    "defaults": {
+      "model": "google/gemini-3-flash-preview",
+      "maxConcurrent": 10,
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "5m",
+        "keepLastAssistants": 3
+      },
+      "subagents": {
+        "maxSpawnDepth": 2,
+        "maxChildrenPerAgent": 5,
+        "maxConcurrent": 10,
+        "runTimeoutSeconds": 600,
+        "model": "google/gemini-3-flash-preview"
+      }
+    },
+    "list": [
+      {
+        "id": "manager",
+        "default": true,
+        "model": "google/gemini-3-flash-preview",
+        "workspace": "~/.openclaw/workspace",
+        "identity": { "name": "Lala", "emoji": "🎯" },
+        "subagents": {
+          "allowAgents": ["ops", "mktg", "creative", "admin"]
+        }
+      },
+      {
+        "id": "ops",
+        "model": "google/gemini-3-flash-preview",
+        "workspace": "~/.openclaw/workspace-ops",
+        "identity": { "name": "Ops", "emoji": "💼" }
+      },
+      {
+        "id": "mktg",
+        "model": "google/gemini-3-flash-preview",
+        "workspace": "~/.openclaw/workspace-marketing",
+        "identity": { "name": "MKT", "emoji": "📣" }
+      },
+      {
+        "id": "creative",
+        "model": "google/gemini-3-flash-preview",
+        "workspace": "~/.openclaw/workspace-creative",
+        "identity": { "name": "Creative", "emoji": "🎬" }
+      },
+      {
+        "id": "admin",
+        "model": "google/gemini-3-flash-preview",
+        "workspace": "~/.openclaw/workspace-admin",
+        "identity": { "name": "Admin", "emoji": "📋" }
+      }
+    ]
+  },
+  "session": {
+    "dmScope": "per-channel-peer",
+    "reset": {
+      "mode": "daily",
+      "atHour": 4,
+      "idleMinutes": 120
+    },
+    "maintenance": {
+      "mode": "enforce",
+      "pruneAfter": "30d",
+      "maxEntries": 500,
+      "maxDiskBytes": "2gb"
+    },
+    "agentToAgent": {
+      "maxPingPongTurns": 3
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw",
+    "ownerAllowFrom": ["zalo:YOUR_OWNER_ZALO_ID"],
+    "allowFrom": {
+      "zalo": ["YOUR_OWNER_ZALO_ID", "TEAM_MEMBER_1_ID", "TEAM_MEMBER_2_ID"]
+    },
+    "useAccessGroups": true
+  },
+  "channels": {
+    "zalo": {
+      "botToken": "YOUR_ZALO_BOT_TOKEN_HERE",
+      "dmPolicy": "pairing",
+      "enabled": true,
+      "allowFrom": ["YOUR_OWNER_ZALO_ID", "TEAM_MEMBER_1_ID", "TEAM_MEMBER_2_ID"]
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "manager",
+      "match": { "channel": "zalo" }
+    }
+  ],
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["manager", "ops", "mktg", "creative", "admin"]
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://127.0.0.1:18789",
+        "http://localhost:18789"
+      ]
+    },
+    "auth": {
+      "mode": "token",
+      "token": "YOUR_AUTH_TOKEN_HERE"
+    },
+    "remote": {
+      "token": "YOUR_AUTH_TOKEN_HERE"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "device-pair": {
+        "enabled": false
+      },
+      "zalo": {
+        "enabled": true
+      }
+    }
+  }
+}

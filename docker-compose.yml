@@ -1,0 +1,35 @@
+services:
+  openclaw-gateway:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw-gateway
+    command: ["openclaw", "gateway", "--port", "18789", "--verbose"]
+    ports:
+      - "18789:18789"
+    volumes:
+      - ./openclaw-data:/home/node/.openclaw
+      - ./openclaw-workspace:/home/node/openclaw/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OPENCLAW_PRIMARY_MODEL=${OPENCLAW_PRIMARY_MODEL}
+      - OPENCLAW_SANDBOX=1
+      - HOME=/home/node
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+
+  openclaw-cli:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw-cli
+    volumes:
+      - ./openclaw-data:/home/node/.openclaw
+      - ./openclaw-workspace:/home/node/openclaw/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OPENCLAW_PRIMARY_MODEL=${OPENCLAW_PRIMARY_MODEL}
+      - HOME=/home/node
+    profiles:
+      - cli
+    tty: true
+    stdin_open: true
